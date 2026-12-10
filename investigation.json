@@ -1,0 +1,1270 @@
+{
+  "target": "https://www-ccpp.tcl-ta.com/files/t513w.xml",
+  "stages": {
+    "environment": {
+      "status": "COMPLETE"
+    },
+    "controls": {
+      "status": "COMPLETE"
+    },
+    "resolution": {
+      "status": "COMPLETE"
+    },
+    "dns": {
+      "status": "COMPLETE"
+    },
+    "platform_validation": {
+      "status": "COMPLETE"
+    },
+    "kernel_routes": {
+      "status": "COMPLETE"
+    },
+    "transport": {
+      "status": "COMPLETE"
+    },
+    "tls": {
+      "status": "COMPLETE"
+    },
+    "android": {
+      "status": "COMPLETE"
+    },
+    "verified_path": {
+      "status": "COMPLETE"
+    },
+    "protocol_diagnostics": {
+      "status": "COMPLETE"
+    },
+    "path_ownership": {
+      "status": "COMPLETE"
+    },
+    "autonomous_management": {
+      "status": "COMPLETE"
+    },
+    "graph_management": {
+      "status": "COMPLETE"
+    },
+    "mobile_management": {
+      "status": "COMPLETE"
+    },
+    "reverse_dns": {
+      "status": "COMPLETE"
+    },
+    "final_report": {
+      "status": "COMPLETE"
+    }
+  },
+  "started": "2026-12-10T08:41:15.691709+00:00",
+  "assessment": {
+    "findings": [
+      {
+        "code": "TCP_CONNECTION_NOT_ESTABLISHED",
+        "observation": {
+          "ip": "218.17.210.182",
+          "port": 443,
+          "counts": {
+            "TIMEOUT": 3
+          }
+        },
+        "possible_explanations": [
+          "destination service unavailable",
+          "local or upstream filtering",
+          "routing failure"
+        ],
+        "next_test": "Inspect failed-route traces and compare contemporaneous external measurements.",
+        "responsible_party": "NOT_ESTABLISHED"
+      },
+      {
+        "code": "TLS_NOT_VERIFIED",
+        "observation": {
+          "ip": "218.17.210.182",
+          "trust_mode": "local",
+          "record": "0161-verify-0-local"
+        },
+        "possible_explanations": [
+          "certificate mismatch",
+          "trust configuration",
+          "handshake or tool failure"
+        ],
+        "next_test": "Inspect complete presented chain and validation transcript.",
+        "responsible_party": "NOT_ESTABLISHED"
+      }
+    ],
+    "attribution": "NOT_ESTABLISHED",
+    "note": "No finding is not proof of network integrity. Collection success is not diagnostic success."
+  },
+  "environment": {
+    "capabilities": {
+      "platform": "Android-16-aarch64-64bit-ELF",
+      "uid": 10459,
+      "probes": {
+        "addresses": {
+          "argv": [
+            "ip",
+            "addr"
+          ],
+          "started": "2026-12-10T08:41:15.692821+00:00",
+          "status": "DENIED",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Cannot bind netlink socket: Permission denied\n",
+          "elapsed_ms": 9
+        },
+        "routes4": {
+          "argv": [
+            "ip",
+            "route"
+          ],
+          "started": "2026-12-10T08:41:15.701387+00:00",
+          "status": "DENIED",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Cannot bind netlink socket: Permission denied\n",
+          "elapsed_ms": 9
+        },
+        "routes6": {
+          "argv": [
+            "ip",
+            "-6",
+            "route"
+          ],
+          "started": "2026-12-10T08:41:15.710142+00:00",
+          "status": "DENIED",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Cannot bind netlink socket: Permission denied\n",
+          "elapsed_ms": 9
+        },
+        "wifi": {
+          "argv": [
+            "termux-wifi-connectioninfo"
+          ],
+          "started": "2026-12-10T08:41:15.718768+00:00",
+          "status": "TIMEOUT",
+          "stdout": "",
+          "stderr": "",
+          "elapsed_ms": 8012
+        },
+        "private_dns": {
+          "argv": [
+            "settings",
+            "get",
+            "global",
+            "private_dns_mode"
+          ],
+          "started": "2026-12-10T08:41:23.730781+00:00",
+          "status": "FAILED",
+          "exit": 2,
+          "stdout": "cmd: Failure calling service settings: Failed transaction (2147483646)\n",
+          "stderr": "",
+          "elapsed_ms": 35
+        },
+        "proxy": {
+          "argv": [
+            "settings",
+            "get",
+            "global",
+            "http_proxy"
+          ],
+          "started": "2026-12-10T08:41:23.765646+00:00",
+          "status": "FAILED",
+          "exit": 2,
+          "stdout": "cmd: Failure calling service settings: Failed transaction (2147483646)\n",
+          "stderr": "",
+          "elapsed_ms": 51
+        }
+      },
+      "source_selection": {
+        "1.1.1.1": {
+          "status": "OK",
+          "source": "192.168.26.128",
+          "scope": "kernel source selection only"
+        },
+        "2606:4700:4700::1111": {
+          "status": "OK",
+          "source": "fe80::cca0:29ff:fe39:f5b1",
+          "scope": "kernel source selection only"
+        }
+      },
+      "interfaces": {
+        "status": "ERROR",
+        "error": "[Errno 13] Permission denied"
+      }
+    },
+    "dependencies": {
+      "curl": {
+        "path": "/data/data/com.termux/files/usr/bin/curl",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/curl",
+          "--version"
+        ],
+        "started": "2026-12-10T08:41:23.873873+00:00",
+        "exit": 0,
+        "stdout": "curl 8.24.0 (aarch64-unknown-linux-android) libcurl/8.24.0 OpenSSL/3.6.5 zlib/1.4 libssh2/1.11.1 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0\nRelease-Date: 2026-12-09\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns mqtt mqtts pop3 pop3s rtsp scp sftp smtp smtps telnet tftp ws wss\nFeatures: alt-svc AsynchDNS HSTS HTTP2 HTTP3 HTTPS-proxy IPv6 Largefile libz SSL threadsafe UnixSockets\n",
+        "stderr": "",
+        "elapsed_ms": 21,
+        "sha256": "1a045daffb0b75e17960500e37a77d042a18faae4fe5a5ffbfa757552adce889"
+      },
+      "openssl": {
+        "path": "/data/data/com.termux/files/usr/bin/openssl",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/openssl",
+          "version"
+        ],
+        "started": "2026-12-10T08:41:23.895546+00:00",
+        "exit": 0,
+        "stdout": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)\n",
+        "stderr": "",
+        "elapsed_ms": 14,
+        "sha256": "e595cd2c15c824536c8e943bf99b59ffd8dbd90bf23c2c096360a85b0e81e423"
+      },
+      "dig": {
+        "path": "/data/data/com.termux/files/usr/bin/dig",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/dig",
+          "-v"
+        ],
+        "started": "2026-12-10T08:41:23.910674+00:00",
+        "exit": 0,
+        "stdout": "DiG 9.20.31\n",
+        "stderr": "",
+        "elapsed_ms": 23,
+        "sha256": "5389217599936eb349fe6ffdc0483e69a2ebaee560c99502c122445c8bad0e5c"
+      },
+      "node": {
+        "path": "/data/data/com.termux/files/usr/bin/node",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/node",
+          "--version"
+        ],
+        "started": "2026-12-10T08:41:23.934281+00:00",
+        "exit": 0,
+        "stdout": "v24.23.0\n",
+        "stderr": "",
+        "elapsed_ms": 24,
+        "sha256": "0ee5a7de042678718c23ff755266584b0e297f097a7698d92696e2de6a0e9171"
+      },
+      "npm": {
+        "path": "/data/data/com.termux/files/usr/bin/npm",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/npm",
+          "--version"
+        ],
+        "started": "2026-12-10T08:41:24.044455+00:00",
+        "exit": 0,
+        "stdout": "12.2.3\n",
+        "stderr": "",
+        "elapsed_ms": 424,
+        "sha256": "2b2572fd4c3d214204d498333a7239c3e6a00c95aebf9f7bcf0a02f887ef3a81"
+      },
+      "traceroute": {
+        "path": "/data/data/com.termux/files/usr/bin/traceroute",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/traceroute",
+          "--version"
+        ],
+        "started": "2026-12-10T08:41:24.468561+00:00",
+        "exit": 0,
+        "stdout": "",
+        "stderr": "Modern traceroute for Linux, version 2.1.6\nCopyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later\n",
+        "elapsed_ms": 23,
+        "sha256": "8180f237f22b6af950147a80f6452f9973285056bb84bef8a794d59d45ae64c7"
+      },
+      "tracepath": {
+        "path": null,
+        "status": "MISSING"
+      },
+      "ip": {
+        "path": "/data/data/com.termux/files/usr/bin/ip",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/ip",
+          "-Version"
+        ],
+        "started": "2026-12-10T08:41:24.492810+00:00",
+        "exit": 0,
+        "stdout": "ip utility, iproute2-7.3.0\n",
+        "stderr": "",
+        "elapsed_ms": 26,
+        "sha256": "7ff10c30eeea3f0f4a9bc97784d280fcb0a397b69fef9840c62bb7c2b953746c"
+      },
+      "python": {
+        "path": "/data/data/com.termux/files/usr/bin/python",
+        "status": "OK",
+        "argv": [
+          "/data/data/com.termux/files/usr/bin/python",
+          "--version"
+        ],
+        "started": "2026-12-10T08:41:24.520667+00:00",
+        "exit": 0,
+        "stdout": "Python 3.14.10\n",
+        "stderr": "",
+        "elapsed_ms": 11,
+        "sha256": "3bb14754d30d7ba58b2ab90d7b39799371cf308c493efd80c0f20a105698e055"
+      }
+    }
+  },
+  "controls": {
+    "expected": [
+      "104.20.23.154",
+      "172.66.147.243",
+      "2606:4700:10::6814:179a",
+      "2606:4700:10::ac42:93f3"
+    ],
+    "observed": {
+      "record": "0001-control-resolution",
+      "addresses": [
+        "104.20.23.154",
+        "172.66.147.243",
+        "2606:4700:10::6814:179a",
+        "2606:4700:10::ac42:93f3"
+      ],
+      "status": "OK"
+    },
+    "unexpected": [],
+    "missing": [],
+    "reference_age_days": 1,
+    "reference_current": true,
+    "pinned": {
+      "104.20.23.154": {
+        "record": "0002-control-pinned",
+        "verified_response": true,
+        "http": 200
+      },
+      "172.66.147.243": {
+        "record": "0003-control-pinned",
+        "verified_response": true,
+        "http": 200
+      },
+      "2606:4700:10::6814:179a": {
+        "record": "0004-control-pinned",
+        "verified_response": false,
+        "http": 0
+      },
+      "2606:4700:10::ac42:93f3": {
+        "record": "0005-control-pinned",
+        "verified_response": false,
+        "http": 0
+      }
+    },
+    "providers": {
+      "Cloudflare": [
+        {
+          "ip": "1.1.1.1",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.120953+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            42366
+          ],
+          "peer": [
+            "1.1.1.1",
+            443
+          ],
+          "elapsed_ms": 37.457,
+          "finished": "2026-12-10T08:41:25.158597+00:00"
+        },
+        {
+          "ip": "1.0.0.1",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.159064+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            45158
+          ],
+          "peer": [
+            "1.0.0.1",
+            443
+          ],
+          "elapsed_ms": 32.617,
+          "finished": "2026-12-10T08:41:25.191811+00:00"
+        }
+      ],
+      "Google": [
+        {
+          "ip": "8.8.8.8",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.192466+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            41400
+          ],
+          "peer": [
+            "8.8.8.8",
+            443
+          ],
+          "elapsed_ms": 32.791,
+          "finished": "2026-12-10T08:41:25.225387+00:00"
+        },
+        {
+          "ip": "8.8.4.4",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.225880+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            43132
+          ],
+          "peer": [
+            "8.8.4.4",
+            443
+          ],
+          "elapsed_ms": 33.188,
+          "finished": "2026-12-10T08:41:25.259224+00:00"
+        }
+      ],
+      "Quad9": [
+        {
+          "ip": "9.9.9.9",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.259859+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            57962
+          ],
+          "peer": [
+            "9.9.9.9",
+            443
+          ],
+          "elapsed_ms": 52.695,
+          "finished": "2026-12-10T08:41:25.312761+00:00"
+        },
+        {
+          "ip": "149.112.112.112",
+          "port": 443,
+          "started": "2026-12-10T08:41:25.313475+00:00",
+          "status": "CONNECTED",
+          "local": [
+            "192.168.26.128",
+            50412
+          ],
+          "peer": [
+            "149.112.112.112",
+            443
+          ],
+          "elapsed_ms": 41.32,
+          "finished": "2026-12-10T08:41:25.354995+00:00"
+        }
+      ]
+    }
+  },
+  "resolution": {
+    "record": "0006-target-resolution",
+    "addresses": [
+      "0.0.0.0"
+    ],
+    "status": "OK"
+  },
+  "dns": {
+    "host": "www-ccpp.tcl-ta.com.",
+    "zone_candidate": "tcl-ta.com.",
+    "authority_candidates": [
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "111.206.98.235"
+      },
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "1.12.0.1"
+      },
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "1.13.76.35"
+      },
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "101.227.168.35"
+      },
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "36.155.149.35"
+      },
+      {
+        "name": "gabrielle.dnspod.net",
+        "address": "2402:4e00:111:fff::c"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "220.196.136.35"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "1.12.0.4"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "1.14.119.35"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "111.13.13.35"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "117.89.178.35"
+      },
+      {
+        "name": "jonas.dnspod.net",
+        "address": "2402:4e00:1470:2::e"
+      }
+    ],
+    "local_validation": {
+      "status": "ATTEMPTED",
+      "anchor_mode": "TOOL_DEFAULT",
+      "records": [
+        {
+          "type": "A",
+          "id": "0147-local-validation-A",
+          "execution_status": "OK",
+          "result": "REVIEW_REQUIRED"
+        },
+        {
+          "type": "AAAA",
+          "id": "0148-local-validation-AAAA",
+          "execution_status": "OK",
+          "result": "REVIEW_REQUIRED"
+        },
+        {
+          "type": "HTTPS",
+          "id": "0149-local-validation-HTTPS",
+          "execution_status": "OK",
+          "result": "REVIEW_REQUIRED"
+        }
+      ]
+    },
+    "destination_candidates": [
+      {
+        "ip": "218.17.210.182",
+        "source": "cloudflare-dot",
+        "record": "0018-cloudflare-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "cloudflare-doh",
+        "record": "0019-cloudflare-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "google-dot",
+        "record": "0034-google-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "google-doh",
+        "record": "0035-google-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "quad9-dot",
+        "record": "0050-quad9-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "quad9-doh",
+        "record": "0051-quad9-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      }
+    ],
+    "limitations": [
+      "Transport success is not DNSSEC validation.",
+      "Authoritative status and referral authenticity require review.",
+      "Encrypted DNS availability depends on installed dig features.",
+      "No automatic trust-anchor retrieval or replacement."
+    ]
+  },
+  "address_evidence": {
+    "218.17.210.182": [
+      {
+        "ip": "218.17.210.182",
+        "source": "cloudflare-dot",
+        "record": "0018-cloudflare-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "cloudflare-doh",
+        "record": "0019-cloudflare-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "google-dot",
+        "record": "0034-google-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "google-doh",
+        "record": "0035-google-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "quad9-dot",
+        "record": "0050-quad9-dot-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      },
+      {
+        "ip": "218.17.210.182",
+        "source": "quad9-doh",
+        "record": "0051-quad9-doh-A",
+        "trust": "ENCRYPTED_RESOLVER_RESPONSE"
+      }
+    ]
+  },
+  "selected_addresses": [
+    "218.17.210.182"
+  ],
+  "omitted_addresses": [],
+  "platform_validation": {
+    "system": "Android",
+    "release": "16",
+    "android_environment": true,
+    "uid": 10459,
+    "scope": "Current execution environment only"
+  },
+  "kernel_routes": {
+    "routes": [
+      {
+        "ip": "218.17.210.182",
+        "record": "0150-kernel-route-0",
+        "status": "FAILED",
+        "source_selection": {
+          "status": "OK",
+          "source": "192.168.26.128",
+          "scope": "kernel source selection only"
+        },
+        "kernel_route": null
+      }
+    ],
+    "physical_separation": "NOT_ESTABLISHED"
+  },
+  "transport": {
+    "transport": [
+      {
+        "ip": "218.17.210.182",
+        "port": 80,
+        "samples": [
+          {
+            "ip": "218.17.210.182",
+            "port": 80,
+            "started": "2026-12-10T08:42:35.608467+00:00",
+            "status": "CONNECTED",
+            "local": [
+              "192.168.26.128",
+              44892
+            ],
+            "peer": [
+              "218.17.210.182",
+              80
+            ],
+            "elapsed_ms": 259.852,
+            "finished": "2026-12-10T08:42:35.868493+00:00"
+          },
+          {
+            "ip": "218.17.210.182",
+            "port": 80,
+            "started": "2026-12-10T08:42:36.369390+00:00",
+            "status": "CONNECTED",
+            "local": [
+              "192.168.26.128",
+              44894
+            ],
+            "peer": [
+              "218.17.210.182",
+              80
+            ],
+            "elapsed_ms": 264.882,
+            "finished": "2026-12-10T08:42:36.634544+00:00"
+          },
+          {
+            "ip": "218.17.210.182",
+            "port": 80,
+            "started": "2026-12-10T08:42:37.137423+00:00",
+            "status": "CONNECTED",
+            "local": [
+              "192.168.26.128",
+              44900
+            ],
+            "peer": [
+              "218.17.210.182",
+              80
+            ],
+            "elapsed_ms": 313.361,
+            "finished": "2026-12-10T08:42:37.451081+00:00"
+          }
+        ],
+        "counts": {
+          "CONNECTED": 3
+        },
+        "median_connected_ms": 264.882
+      },
+      {
+        "ip": "218.17.210.182",
+        "port": 443,
+        "samples": [
+          {
+            "ip": "218.17.210.182",
+            "port": 443,
+            "started": "2026-12-10T08:42:35.609887+00:00",
+            "status": "TIMEOUT",
+            "elapsed_ms": 5009.53,
+            "finished": "2026-12-10T08:42:40.619597+00:00"
+          },
+          {
+            "ip": "218.17.210.182",
+            "port": 443,
+            "started": "2026-12-10T08:42:41.122543+00:00",
+            "status": "TIMEOUT",
+            "elapsed_ms": 5011.252,
+            "finished": "2026-12-10T08:42:46.134104+00:00"
+          },
+          {
+            "ip": "218.17.210.182",
+            "port": 443,
+            "started": "2026-12-10T08:42:46.634483+00:00",
+            "status": "TIMEOUT",
+            "elapsed_ms": 5008.542,
+            "finished": "2026-12-10T08:42:51.643173+00:00"
+          }
+        ],
+        "counts": {
+          "TIMEOUT": 3
+        },
+        "median_connected_ms": null
+      }
+    ],
+    "routes": {
+      "218.17.210.182:80": [
+        {
+          "method": "udp",
+          "record": "0151-trace-0-udp",
+          "status": "OK"
+        },
+        {
+          "method": "tcp",
+          "record": "0152-trace-0-tcp",
+          "status": "FAILED"
+        },
+        {
+          "method": "fallback",
+          "record": "0153-trace-0-fallback",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "218.17.210.182:443": [
+        {
+          "method": "udp",
+          "record": "0154-trace-1-udp",
+          "status": "OK"
+        },
+        {
+          "method": "tcp",
+          "record": "0155-trace-1-tcp",
+          "status": "FAILED"
+        },
+        {
+          "method": "fallback",
+          "record": "0156-trace-1-fallback",
+          "status": "UNAVAILABLE"
+        }
+      ]
+    },
+    "routing": {},
+    "external": {
+      "status": "NOT_SUPPLIED"
+    },
+    "limitations": [
+      "TCP timeouts do not prove packet drops or identify an actor.",
+      "Traceroute silence does not identify the point of failure.",
+      "BGP origin is not evidence of responsibility for a connection failure.",
+      "Local observations are not independent geographic measurements."
+    ]
+  },
+  "tls": {
+    "host": "www-ccpp.tcl-ta.com",
+    "port": 443,
+    "results": [
+      {
+        "ip": "218.17.210.182",
+        "handshakes": {
+          "normal": "0157-tls-0-normal",
+          "no-sni": "0158-tls-0-no-sni",
+          "tls12": "0159-tls-0-tls12",
+          "tls13": "0160-tls-0-tls13"
+        },
+        "handshake_details": {
+          "normal": {
+            "record": "0157-tls-0-normal",
+            "status": "TIMEOUT",
+            "exit": null,
+            "certificate_present": false,
+            "leaf_sha256": null,
+            "leaf_spki_sha256": null
+          },
+          "no-sni": {
+            "record": "0158-tls-0-no-sni",
+            "status": "TIMEOUT",
+            "exit": null,
+            "certificate_present": false,
+            "leaf_sha256": null,
+            "leaf_spki_sha256": null
+          },
+          "tls12": {
+            "record": "0159-tls-0-tls12",
+            "status": "TIMEOUT",
+            "exit": null,
+            "certificate_present": false,
+            "leaf_sha256": null,
+            "leaf_spki_sha256": null
+          },
+          "tls13": {
+            "record": "0160-tls-0-tls13",
+            "status": "TIMEOUT",
+            "exit": null,
+            "certificate_present": false,
+            "leaf_sha256": null,
+            "leaf_spki_sha256": null
+          }
+        },
+        "chains": {
+          "normal": [],
+          "no-sni": [],
+          "tls12": [],
+          "tls13": []
+        },
+        "trust": {
+          "local": {
+            "record": "0161-verify-0-local",
+            "status": "NOT_VERIFIED",
+            "diagnostic": "TIMEOUT"
+          }
+        },
+        "http": {
+          "local": {
+            "record": "0162-http-0-local",
+            "status": "FAILED",
+            "headers": "http-0-local.headers",
+            "body_sha256": null,
+            "body_complete": false
+          }
+        },
+        "sni_comparison": {
+          "different": false,
+          "attribution": "NOT_ESTABLISHED",
+          "note": "SNI can legitimately affect certificate selection and server behavior."
+        }
+      }
+    ],
+    "trust_reference": {
+      "mode": "local_default",
+      "sha256": null
+    },
+    "limitations": [
+      "Presented chain is not necessarily the constructed validation chain.",
+      "SNI-dependent behavior alone does not establish network filtering.",
+      "A supplied CA bundle is independent only if its provenance is independently verified.",
+      "No certificate is installed or automatically trusted.",
+      "HTTP redirects are recorded, not followed. CT and revocation retrieval are not implemented."
+    ]
+  },
+  "android": {
+    "mode": "local",
+    "probes": {
+      "private_dns_mode": {
+        "record": "0163-android-private_dns_mode",
+        "status": "FAILED"
+      },
+      "private_dns_specifier": {
+        "record": "0164-android-private_dns_specifier",
+        "status": "FAILED"
+      },
+      "http_proxy": {
+        "record": "0165-android-http_proxy",
+        "status": "FAILED"
+      },
+      "proxy_host": {
+        "record": "0166-android-proxy_host",
+        "status": "FAILED"
+      },
+      "proxy_port": {
+        "record": "0167-android-proxy_port",
+        "status": "FAILED"
+      },
+      "proxy_pac": {
+        "record": "0168-android-proxy_pac",
+        "status": "FAILED"
+      },
+      "always_on_vpn": {
+        "record": "0169-android-always_on_vpn",
+        "status": "FAILED"
+      },
+      "vpn_lockdown": {
+        "record": "0170-android-vpn_lockdown",
+        "status": "FAILED"
+      },
+      "connectivity": {
+        "record": "0171-android-connectivity",
+        "status": "UNAVAILABLE"
+      },
+      "device_owners": {
+        "record": "0172-android-device_owners",
+        "status": "UNAVAILABLE"
+      }
+    },
+    "note": "Settings and dumpsys are observations, not proof of another application's actual route."
+  },
+  "verified_path": {
+    "target": "https://www-ccpp.tcl-ta.com/files/t513w.xml",
+    "reference_addresses": [
+      "218.17.210.182"
+    ],
+    "ca_sha256": null,
+    "spki_pin": null,
+    "expected_body_sha256": null,
+    "routes": [
+      {
+        "name": "direct-system",
+        "options": [],
+        "attempts": [
+          {
+            "record": "0173-path-0-0",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 0.609438,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 7,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          },
+          {
+            "record": "0174-path-0-1",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 0.003736,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 7,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          },
+          {
+            "record": "0175-path-0-2",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 0.003636,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 7,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          }
+        ],
+        "configured_proxy": null,
+        "eligible": false,
+        "median_seconds": null
+      },
+      {
+        "name": "direct-pinned-218.17.210.182",
+        "options": [
+          "--resolve",
+          "www-ccpp.tcl-ta.com:443:218.17.210.182"
+        ],
+        "attempts": [
+          {
+            "record": "0176-path-1-0",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 8.003367,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 28,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          },
+          {
+            "record": "0177-path-1-1",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 8.004481,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 28,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          },
+          {
+            "record": "0178-path-1-2",
+            "verified": false,
+            "http": 0,
+            "remote": "",
+            "seconds": 8.001823,
+            "local_ip": "",
+            "remote_port": -1,
+            "http_version": "0",
+            "tls_verify_result": 0,
+            "curl_exit": 28,
+            "proxy_tls_verify_result": 0,
+            "body_sha256": null
+          }
+        ],
+        "configured_proxy": null,
+        "eligible": false,
+        "median_seconds": null
+      }
+    ],
+    "limitations": [
+      "TLS authenticates the endpoint, not every intervening router.",
+      "No path is guaranteed to remain available or immune to denial of service.",
+      "DNSSEC authenticates signed records; reverse PTR records do not authenticate an HTTPS service.",
+      "An independent pin or body hash must originate from a trusted external source.",
+      "Elapsed time ranks tested routes, not physical distance or hop count."
+    ],
+    "recommended_route": null,
+    "configuration_argv": null,
+    "expected_body_sha256_on_reuse": null,
+    "selection_basis": "All repeated requests authenticated and complete; fewest explicit proxy dependencies, then lowest measured median latency among qualifying routes.",
+    "comparison": {
+      "baseline": "direct-system",
+      "baseline_eligible": false,
+      "qualifying_alternatives": [],
+      "physical_separation": "NOT_ESTABLISHED"
+    },
+    "baseline_scope": "System DNS, no explicitly configured application proxy; OS routing and VPN policies still apply.",
+    "reference_provenance": "Operator supplied; independent provenance not established by this tool.",
+    "physical_route_verified": false,
+    "baseline_eligible": false,
+    "independent_reference_supplied": false,
+    "content_reference_supplied": false,
+    "controlled_failure_reproduced": false,
+    "confidence": "NO_VERIFIED_PATH",
+    "explanation": "No tested path met the verification criteria."
+  },
+  "protocol_diagnostics": {
+    "capabilities": {
+      "record": "0179-curl-capabilities",
+      "status": "OK",
+      "http1": true,
+      "http2": true,
+      "http3": true,
+      "ech_option_present": true,
+      "option_record": "0180-curl-option-inventory",
+      "note": "Client capability is not evidence of server support or filtering."
+    },
+    "findings": [],
+    "dpi_confirmed": false,
+    "transparent_proxy_confirmed": false,
+    "limitations": [
+      "Differential observations do not establish interception.",
+      "No filter or proxy policy is modified.",
+      "Real equipment validation requires an authorized controlled test environment."
+    ],
+    "active": [
+      {
+        "protocol": "HTTP/1.1",
+        "status": "NOT_VERIFIED",
+        "record": "0181-protocol-HTTP-1.1",
+        "negotiated": "0",
+        "authenticated": false,
+        "content_verified": false,
+        "body_sha256": null,
+        "curl_exit": 7
+      },
+      {
+        "protocol": "HTTP/2",
+        "status": "NOT_VERIFIED",
+        "record": "0182-protocol-HTTP-2",
+        "negotiated": "0",
+        "authenticated": false,
+        "content_verified": false,
+        "body_sha256": null,
+        "curl_exit": 7
+      },
+      {
+        "protocol": "HTTP/3",
+        "status": "NOT_VERIFIED",
+        "record": "0183-protocol-HTTP-3",
+        "negotiated": "0",
+        "authenticated": false,
+        "content_verified": false,
+        "body_sha256": null,
+        "curl_exit": 7
+      }
+    ]
+  },
+  "path_ownership": {
+    "operator": "Local operator",
+    "probes": [
+      {
+        "record": "0184-android-owners",
+        "status": "UNAVAILABLE"
+      },
+      {
+        "record": "0185-android-owner-fallback",
+        "status": "FAILED"
+      }
+    ],
+    "identities": [],
+    "observations": [],
+    "paths": [
+      {
+        "label": "Local operator - direct-system",
+        "ownership": "NOT_ESTABLISHED",
+        "policy_permission": "NOT_ESTABLISHED",
+        "eligible": false,
+        "recommended": false,
+        "configured_proxy": null,
+        "observed_remote_addresses": [],
+        "verified_attempts": 0,
+        "total_attempts": 3
+      },
+      {
+        "label": "Local operator - direct-pinned-218.17.210.182",
+        "ownership": "NOT_ESTABLISHED",
+        "policy_permission": "NOT_ESTABLISHED",
+        "eligible": false,
+        "recommended": false,
+        "configured_proxy": null,
+        "observed_remote_addresses": [],
+        "verified_attempts": 0,
+        "total_attempts": 3
+      }
+    ],
+    "limitations": [
+      "Local registration is not independent tenant verification.",
+      "A successful connection is not proof of authorization or physical separation.",
+      "No identity is inferred from a certificate issuer or remote IP."
+    ],
+    "identity_status": "UNAVAILABLE"
+  },
+  "autonomous_management": {
+    "relationships": [],
+    "local_management": "PRESENTLY_UNVERIFIABLE",
+    "positive_records": [],
+    "negative_records": [],
+    "attempts": [
+      {
+        "method": "android-owners",
+        "record": "0186-autonomous-android-owners",
+        "status": "UNAVAILABLE",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "facts": [],
+        "decision": "collect independent local evidence; continue across registry"
+      },
+      {
+        "method": "android-owner-fallback",
+        "record": "0187-autonomous-android-owner-fallback",
+        "status": "DENIED",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "facts": [],
+        "decision": "collect independent local evidence; continue across registry"
+      },
+      {
+        "method": "android-policy",
+        "record": "0188-autonomous-android-policy",
+        "status": "UNAVAILABLE",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "facts": [],
+        "decision": "collect independent local evidence; continue across registry"
+      },
+      {
+        "method": "android-device-serial",
+        "record": "0189-autonomous-android-device-serial",
+        "status": "OK",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "facts": [],
+        "decision": "collect independent local evidence; continue across registry"
+      }
+    ],
+    "scope": "Evidence from local platform reports",
+    "missing_evidence": [
+      "Authoritative current service registration",
+      "Historical relationship records",
+      "Evidence of current administrative actions"
+    ],
+    "remaining_methods": "No unattempted methods in this local registry; external sources not exhausted"
+  },
+  "graph_management": {
+    "status": "NO_ENTRA_DEVICE_BINDING",
+    "devices": [],
+    "observed_at": "2026-12-10T08:45:00.722323+00:00",
+    "evidence_file": "graph-management.json"
+  },
+  "mobile_management": {
+    "observed_at": "2026-12-10T08:45:00.742518+00:00",
+    "evidence_file": "mobile-management.json",
+    "providers": [
+      {
+        "provider": "Android Management",
+        "local_records": [
+          "0189-autonomous-android-device-serial"
+        ],
+        "matches": [],
+        "effective_permissions": "UNVERIFIED",
+        "administrative_actions": "UNVERIFIED",
+        "inventory_query": "DEVICE_SERIAL_UNAVAILABLE",
+        "access_scope": "Configured service and matching local hardware serial",
+        "assessment": "UNVERIFIED"
+      }
+    ]
+  },
+  "reverse_dns": {
+    "addresses": [
+      {
+        "ip": "218.17.210.182",
+        "name": "182.210.17.218.in-addr.arpa.",
+        "queries": [
+          {
+            "source": "system",
+            "record": "0190-reverse-system",
+            "status": "OK"
+          },
+          {
+            "source": "quad9",
+            "record": "0191-reverse-quad9",
+            "status": "OK"
+          }
+        ],
+        "validation": "REVIEW_REQUIRED",
+        "validation_record": "0192-reverse-validation",
+        "anchor_mode": "TOOL_DEFAULT"
+      }
+    ],
+    "note": "PTR records do not establish HTTPS endpoint or organization identity."
+  },
+  "final_report": {
+    "file": "final-report.json"
+  },
+  "status": "COLLECTED",
+  "finished": "2026-12-10T08:45:05.591187+00:00"
+}
