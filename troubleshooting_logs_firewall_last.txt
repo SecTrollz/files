@@ -1,0 +1,20 @@
+FW.IPv6 FORWARD drop 
+, 23595 
+ attempts, 12/11/2026 17:01:10	Firewall Blocked 
+
+FW.IPv6 INPUT drop 
+, 13878 
+ attempts, 12/11/2026 17:01:10	Firewall Blocked 
+
+FW.IPv6 INPUT drop 
+, 4 
+ attempts, 12/11/2026 16:58:00	Firewall Blocked 
+
+FW.IPv6 FORWARD drop 
+, 12 
+ attempts, 12/11/2026 16:58:00	Firewall Blocked 
+
+FW.WANATTACK DROP 
+, 8995 
+ attempts, 12/11/2026 16:53:10	Firewall Blocked 
+
